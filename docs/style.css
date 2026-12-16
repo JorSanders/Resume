@@ -24,6 +24,7 @@ body {
 }
 
 .main p,
+.projects p,
 .main li {
   max-width: none;
 }
@@ -201,11 +202,123 @@ body {
   text-underline-offset: 0.15em;
 }
 
+.pages {
+  width: 100%;
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+}
+
+.projects {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 3rem 2.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.projects .contentHeading::before {
+  display: none;
+}
+
+.projectsIntro {
+  margin-bottom: 1.5rem;
+}
+
+.projectList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.projectCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 150ms ease;
+}
+
+.projectCard:hover {
+  border-color: var(--border-strong);
+}
+
+.projectCard:has(.projectLink:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.projectImage {
+  flex: none;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.projectText {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.projectName {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.projectLink {
+  color: var(--text);
+  border-bottom: 0;
+}
+
+.projectLink:hover {
+  border-bottom: 0;
+}
+
+.projectLink:focus-visible {
+  outline: none;
+}
+
+.projectLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.projectUrl {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
 @media screen and (max-width: 53.75rem) {
+  .main,
+  .projects {
+    width: 100%;
+  }
+
   .main {
     grid-template-columns: 1fr;
-    width: 100%;
     min-height: 100%;
+  }
+
+  .projects {
+    min-height: auto;
+    padding: 1.75rem 2rem;
+  }
+
+  .projectList {
+    grid-template-columns: 1fr;
   }
 
   .left,
@@ -236,5 +349,13 @@ body {
 @media print {
   .main {
     box-shadow: unset;
+  }
+
+  .pages {
+    display: block;
+  }
+
+  .projects {
+    display: none;
   }
 }

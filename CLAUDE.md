@@ -38,5 +38,6 @@
 - My CV, live at https://jor.dev/. An A4 sheet in HTML and CSS, printable from any browser.
 - This is the one page without dark mode. It keeps `color-scheme: light` and `data-theme="light"`, so the brand tokens stay in light mode.
 - The print stylesheet (A4, no margins, no shadow) must keep working whenever the layout changes. Check it by printing to PDF.
+- Below the CV is a web only page with personal project cards. It is hidden in print, so the PDF stays one A4 page.
 - Content changes come from me. Never invent or embellish experience, dates or skills.
 - Runs locally on port 6701 with `npm run dev`.
