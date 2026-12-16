@@ -4,7 +4,6 @@ Since I don't know how to use any proper design software well. I just made my re
 ## Run locally
 
 ```sh
-npm install
 npm run dev
 ```
 
