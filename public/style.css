@@ -81,7 +81,7 @@ body {
   height: 13.75rem;
   padding: 0 0.75rem;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
 }
 
 .name {
